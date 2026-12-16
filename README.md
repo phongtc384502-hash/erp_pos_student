@@ -24,7 +24,7 @@ Dự án xây dựng module Point of Sale (POS) tùy chỉnh trên nền tảng 
 - addons/erp_pos_student/: module POS tùy chỉnh của nhóm.
 - config/odoo.conf: cấu hình Odoo.
 - docker-compose.yml: chạy Odoo 19 và PostgreSQL.
-- docs/: hướng dẫn Docker và quy trình đóng góp.
+- docs/: hướng dẫn Docker, quy trình đóng góp và phân công.
 - .github/workflows/: kiểm tra tự động CI.
 
 ## 5. Khởi chạy nhanh trên Windows
@@ -48,7 +48,10 @@ Không commit file .env lên GitHub.
 - Ít nhất một thành viên khác review trước khi merge.
 - Chỉ merge vào main khi PR đạt yêu cầu bảo vệ branch.
 
-Chi tiết: [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).\n\n## 7. Phân công thành viên\nDanh sách 36 task và GitHub Issue tương ứng: [docs/TASK_ASSIGNMENT.md](docs/TASK_ASSIGNMENT.md).\n\n## 8. Nhóm phát triển\nPOS Development Team gồm 5 thành viên. Phân công công việc chính thức được quản lý trên Jira.
+Chi tiết: [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
-## 7. Nhóm phát triển
+## 7. Phân công thành viên
+Danh sách 36 task và GitHub Issue tương ứng: [docs/TASK_ASSIGNMENT.md](docs/TASK_ASSIGNMENT.md).
+
+## 8. Nhóm phát triển
 POS Development Team gồm 5 thành viên. Phân công công việc chính thức được quản lý trên Jira.
