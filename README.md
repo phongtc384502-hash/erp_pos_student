@@ -48,7 +48,7 @@ Không commit file .env lên GitHub.
 - Ít nhất một thành viên khác review trước khi merge.
 - Chỉ merge vào main khi PR đạt yêu cầu bảo vệ branch.
 
-Chi tiết: [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
+Chi tiết: [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).\n\n## 7. Phân công thành viên\nDanh sách 36 task và GitHub Issue tương ứng: [docs/TASK_ASSIGNMENT.md](docs/TASK_ASSIGNMENT.md).\n\n## 8. Nhóm phát triển\nPOS Development Team gồm 5 thành viên. Phân công công việc chính thức được quản lý trên Jira.
 
 ## 7. Nhóm phát triển
 POS Development Team gồm 5 thành viên. Phân công công việc chính thức được quản lý trên Jira.
