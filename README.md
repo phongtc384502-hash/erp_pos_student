@@ -1,33 +1,54 @@
 # DỰ ÁN ERP POS STUDENT - ODOO 19
 
-## 1. Giới thiệu dự án
+## 1. Giới thiệu
 Dự án xây dựng module Point of Sale (POS) tùy chỉnh trên nền tảng Odoo 19.
 
-## 2. Các chức năng chính
+## 2. Chức năng dự kiến
 - Quản lý phiên bán hàng POS (POS Session).
 - Quản lý sản phẩm và giỏ hàng.
-- Xử lý thanh toán POS.
+- Xử lý thanh toán POS và ngăn thanh toán trùng.
 - Xử lý trả hàng và hoàn tiền.
 - Chốt ca và đối soát tiền mặt.
-- AI gợi ý sản phẩm (AI Product Recommendation).
-- AI tóm tắt thông tin sản phẩm (AI Product Summary).
+- AI gợi ý sản phẩm (AI Product Recommendation) chạy local/offline.
+- AI tóm tắt thông tin sản phẩm (AI Product Summary) chạy local/offline.
 - Tích hợp với Inventory, Sales và Accounting.
 
-## 3. Công nghệ sử dụng
+## 3. Công nghệ
 - Odoo 19
-- Python
+- Python, JavaScript, XML
 - PostgreSQL
-- JavaScript
-- XML
-- GitHub
+- Docker Desktop và Docker Compose
+- GitHub và Jira
 
-## 4. Nhóm phát triển
-Nhóm phát triển POS gồm 5 thành viên.
+## 4. Cấu trúc repository
+- addons/erp_pos_student/: module POS tùy chỉnh của nhóm.
+- config/odoo.conf: cấu hình Odoo.
+- docker-compose.yml: chạy Odoo 19 và PostgreSQL.
+- docs/: hướng dẫn Docker và quy trình đóng góp.
+- .github/workflows/: kiểm tra tự động CI.
 
-## 5. Quy trình phát triển
-- Mỗi thành viên làm việc trên một nhánh (branch) riêng.
-- Mọi thay đổi mã nguồn phải được gửi thông qua Pull Request.
-- Mã nguồn phải được kiểm tra trước khi hợp nhất vào nhánh chính (main).
+## 5. Khởi chạy nhanh trên Windows
+Xem hướng dẫn đầy đủ tại [docs/DOCKER_SETUP.md](docs/DOCKER_SETUP.md).
 
-## 6. Kho lưu trữ
-Tên repository: `erp_pos_student`
+Tóm tắt:
+1. Cài và mở Docker Desktop.
+2. Mở PowerShell tại thư mục repository.
+3. Chạy Copy-Item .env.example .env.
+4. Điền hai mật khẩu riêng trong file .env.
+5. Chạy docker compose up -d.
+6. Mở http://localhost:8069.
+
+Không commit file .env lên GitHub.
+
+## 6. Quy trình làm việc
+- Jira là nơi quản lý task và Sprint chính thức.
+- GitHub Issues được liên kết với Jira Tasks.
+- Mỗi thành viên làm việc trên branch riêng; không commit trực tiếp lên main.
+- Mọi thay đổi mã nguồn phải qua Pull Request.
+- Ít nhất một thành viên khác review trước khi merge.
+- Chỉ merge vào main khi PR đạt yêu cầu bảo vệ branch.
+
+Chi tiết: [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
+
+## 7. Nhóm phát triển
+POS Development Team gồm 5 thành viên. Phân công công việc chính thức được quản lý trên Jira.
