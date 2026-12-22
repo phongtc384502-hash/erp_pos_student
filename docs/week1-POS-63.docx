@@ -1,0 +1,55 @@
+Đặc tả Thiết kế Snapshot Bất biến & Cơ chế Conflict
+1. Cấu trúc Snapshot Bất biến (Immutable Snapshot)
+Snapshot được thiết kế để lưu trữ trạng thái dữ liệu tại một thời điểm cụ thể, không thể thay đổi sau khi tạo.
+
+Business Key: Tổ hợp các trường định danh duy nhất của thực thể (ví dụ: order_id, transaction_ref).
+
+Expected Version (expected_version): Số nguyên tăng dần (sequence) dùng để kiểm soát concurrency. Mỗi lần cập nhật, version phải khớp với giá trị hiện tại trong DB.
+
+Data Payload: Chứa toàn bộ nội dung dữ liệu tại thời điểm đó dưới dạng JSON/Binary.
+
+Metadata: created_at, created_by, hash_signature (đảm bảo tính toàn vẹn).
+
+2. Cơ chế xử lý Conflict (Optimistic Locking)
+Sử dụng chiến lược Optimistic Concurrency Control (OCC):
+
+Read: Lấy dữ liệu hiện tại kèm theo version.
+
+Validate: Khi gửi yêu cầu cập nhật, client gửi kèm expected_version.
+
+Update: Thực hiện câu lệnh SQL: UPDATE table SET ..., version = version + 1 WHERE id = :id AND version = :expected_version.
+
+Conflict Handling:
+
+Nếu số dòng ảnh hưởng = 0: Xảy ra conflict (lệch version). Hệ thống sẽ ném lỗi ConflictException.
+
+Hướng xử lý: Client cần fetch lại dữ liệu mới nhất, merge thay đổi (nếu có thể) và thử lại (Retry).
+
+3. Thao tác Native & Side Effects
+Các thao tác gọi trực tiếp xuống hệ thống lõi hoặc service bên thứ ba.
+
+Thao tác Native: executePayment(), updateInventory(), notifyShipping().
+
+Side Effects: Gửi email/SMS, ghi log audit, trigger webhook.
+
+Cơ chế Rollback / Bù trừ (Compensation):
+
+Sử dụng mô hình Saga (Orchestration/Choreography).
+
+Nếu bước tiếp theo thất bại, gọi hàm bù trừ tương ứng (ví dụ: refundPayment() nếu updateInventory() lỗi).
+
+Idempotency: Mọi thao tác native và bù trừ phải có idempotency-key để tránh thực hiện trùng lặp khi retry.
+
+4. Khung xử lý (Framework/Pattern)
+
+try {
+    snapshot = repository.findById(id);
+    if (snapshot.version != request.expected_version) throw ConflictError;
+    // Execute Native Task
+    result = nativeService.call(data);
+    // Update State
+    repository.update(id, newData, request.expected_version);
+} catch (Error e) {
+    compensate(id, e);
+    logSideEffect(e);
+}
