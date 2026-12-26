@@ -7,6 +7,7 @@
     "depends": ["point_of_sale", "account", "mail"],
     "data": [
         "security/ir.model.access.csv",
+        "security/pos_ai_rules.xml",
         "views/pos_ai_proposal_views.xml",
     ],
     "assets": {

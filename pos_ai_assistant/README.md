@@ -5,7 +5,7 @@ Starter addon structure for the Odoo POS project. This is a scaffold, not a comp
 ## Contents
 
 - `models/pos_ai_proposal.py`: proposal record with state, source reference, snapshot, model version and idempotency key placeholders.
-- `security/`: starter access-control entries; review group policy and add record rules before production.
+- `security/`: starter access-control entries; review group policy and extend the initial allowed-company record rule with POS/session boundaries before production.
 - `views/`: basic proposal list/form and manager menu.
 - `static/src/js/`: POS frontend entry point for the UI integration.
 - `tests/`: starter transaction test.
