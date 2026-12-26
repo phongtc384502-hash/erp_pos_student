@@ -1,1 +1,1 @@
-# Import addon tests here.
+from . import test_pos_ai_proposal
