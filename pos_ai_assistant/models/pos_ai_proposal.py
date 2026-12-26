@@ -20,6 +20,7 @@ class PosAiProposal(models.Model):
         required=True,
         tracking=True,
     )
+    company_id = fields.Many2one("res.company", required=True, default=lambda self: self.env.company, index=True)
     pos_config_id = fields.Many2one("pos.config", string="Point of Sale", index=True)
     source_model = fields.Char(help="Model targeted by the proposal.")
     source_res_id = fields.Integer(help="Record ID targeted by the proposal.")
